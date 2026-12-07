@@ -59,13 +59,14 @@ class DataClient:
             tommedato_neste = None
             tommedato_alle = None
 
-            if len(calender_entry['Tommedatoer']) == 1:
-                tommedato_forste = calender_entry['Tommedatoer'][0]
-            else:
-                tommedato_forste = calender_entry['Tommedatoer'][0]
-                tommedato_neste = calender_entry['Tommedatoer'][1]
+            tommedatoer = calender_entry.get('Tommedatoer') or []
 
-            tommedato_alle = calender_entry['Tommedatoer']
+            if len(tommedatoer) >= 1:
+                tommedato_forste = tommedatoer[0]
+            if len(tommedatoer) >= 2:
+                tommedato_neste = tommedatoer[1]
+
+            tommedato_alle = tommedatoer
 
             if tommedato_forste is not None:
                 tommedato_forste = datetime.strptime(tommedato_forste, "%Y-%m-%dT%H:%M:%S")
@@ -102,7 +103,11 @@ class DataClient:
         for entry in calendar_list:
             _, _, _, tommedato_forste, tommedato_neste, _ = entry
 
-            if tommedato_forste is None or tommedato_forste.date() < date.today() or (
+            # Fraksjoner uten datoer (utenfor sesong) skal ikke tvinge ny henting hver gang
+            if tommedato_forste is None:
+                continue
+
+            if tommedato_forste.date() < date.today() or (
                     tommedato_neste is not None and tommedato_neste.date() < date.today()):
                 _LOGGER.debug("Date out of range. Data need to be read.")
                 return True

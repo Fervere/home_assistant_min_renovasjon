@@ -1,4 +1,4 @@
-VERSION = "2.6.1"
+VERSION = "2.6.2"
 NAME = "Min Renovasjon"
 ISSUE_URL = "https://github.com/eyesoft/home_assistant_min_renovasjon/issues"
 DOMAIN = "min_renovasjon"

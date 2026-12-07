@@ -61,6 +61,9 @@ class MinRenovasjonCalendarEntity(CalendarEntity):
         events = []
         calendar_list = await self._min_renovasjon.async_get_calendar_list()
 
+        if calendar_list is None:
+            return self._events
+
         for entry in calendar_list:
             if entry:
                 fraction_name = entry[1]

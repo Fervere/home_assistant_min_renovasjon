@@ -104,6 +104,15 @@ class MinRenovasjonSensor(Entity):
         """Update calendar."""
         fraction = await self._min_renovasjon.async_get_calender_for_fraction(self._fraction_id)
 
+        if fraction is None or fraction[3] is None:
+            # Ingen kommende tømmedato for denne fraksjonen (f.eks. utenfor sesong)
+            self._state = None
+            self._attributes.pop('days_to_pickup', None)
+            self._attributes['formatted_date'] = None
+            self._attributes['raw_date'] = None
+            self._attributes['date_next_pickup'] = None
+            return
+
         if fraction is not None:
             if fraction[3] is not None:
                 pickupDate = fraction[3].date()

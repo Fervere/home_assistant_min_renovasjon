@@ -110,6 +110,9 @@ class MinRenovasjon:
         )
 
     def format_date(self, date):
+        # Fraksjoner uten tømmedato (f.eks. hageavfall utenfor sesong) har ingen dato
+        if date is None:
+            return None
         if self._date_format == "None":
             return date
         return date.strftime(self._date_format)
